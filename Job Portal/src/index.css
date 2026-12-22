@@ -108,8 +108,24 @@ button {
   padding: 0 20px;
 }
 
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  font-size: 0.9rem;
+}
+
 /* Navbar */
 .navbar {
+  display: block;
+  padding: 0;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -240,16 +256,31 @@ button {
 }
 
 .btn-primary {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: transparent;
   background-color: var(--accent);
+  border-color: transparent;
   color: #ffffff;
   box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .btn-secondary {
+  --bs-btn-bg: var(--bg-surface);
+  --bs-btn-color: var(--ink-primary);
+  --bs-btn-border-color: var(--border-strong);
+  --bs-btn-hover-bg: var(--bg-subtle);
+  --bs-btn-hover-color: var(--ink-primary);
+  --bs-btn-hover-border-color: var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--ink-primary);
   border-color: var(--border-strong);
@@ -257,6 +288,8 @@ button {
 
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
 }
 
 .btn-ghost {
@@ -951,6 +984,9 @@ button {
 .modal-backdrop {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
   z-index: 60;
   background: rgba(15, 23, 42, 0.54);
   backdrop-filter: blur(4px);
@@ -961,6 +997,9 @@ button {
 }
 
 .modal-dialog {
+  position: relative;
+  margin: 0;
+  pointer-events: auto;
   background: var(--bg-surface);
   width: 100%;
   max-width: 640px;
@@ -1045,10 +1084,14 @@ button {
   padding: 9px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
+  background-color: var(--bg-surface);
   color: var(--ink-primary);
   font-size: 0.92rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-select {
+  padding-right: 34px;
 }
 
 .form-input:focus,
@@ -1316,10 +1359,13 @@ button {
   z-index: 80;
   display: flex;
   align-items: center;
+  width: auto;
+  max-width: min(440px, calc(100vw - 32px));
   gap: 10px;
   padding: 12px 16px;
+  border: none;
   border-radius: var(--radius-md);
-  background: var(--ink-primary);
+  background-color: var(--ink-primary);
   color: #ffffff;
   font-size: 0.89rem;
   font-weight: 500;

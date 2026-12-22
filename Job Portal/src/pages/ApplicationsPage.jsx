@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import {
   APPLICATION_STAGES,
-  JOBS,
   WORK_MODES,
   formatLabel,
   formatSalaryRange,
@@ -247,6 +246,7 @@ function ApplicationTrackerCard({
 
 export default function ApplicationsPage() {
   const {
+    jobs,
     applications,
     savedJobIds,
     advanceApplicationStage,
@@ -263,10 +263,10 @@ export default function ApplicationsPage() {
     return applications
       .map((app) => ({
         application: app,
-        job: JOBS.find((j) => j.id === app.jobId),
+        job: jobs.find((j) => j.id === app.jobId),
       }))
       .filter((entry) => Boolean(entry.job));
-  }, [applications]);
+  }, [applications, jobs]);
 
   const filtered = useMemo(() => {
     return enrichedApplications.filter(({ application, job }) => {

@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { JobPortalProvider } from './context/JobPortalContext';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ApplicationModal from './components/ApplicationModal';
 import Toast from './components/Toast';
 import JobsPage from './pages/JobsPage';
@@ -13,16 +14,21 @@ export default function App() {
   return (
     <BrowserRouter>
       <JobPortalProvider>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<JobsPage />} />
-          <Route path="/jobs/:id" element={<JobDetailPage />} />
-          <Route path="/applications" element={<ApplicationsPage />} />
-          <Route path="/saved" element={<SavedJobsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-        <ApplicationModal />
-        <Toast />
+        <div className="app-shell">
+          <Navbar />
+          <div className="app-content">
+            <Routes>
+              <Route path="/" element={<JobsPage />} />
+              <Route path="/jobs/:id" element={<JobDetailPage />} />
+              <Route path="/applications" element={<ApplicationsPage />} />
+              <Route path="/saved" element={<SavedJobsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </div>
+          <Footer />
+          <ApplicationModal />
+          <Toast />
+        </div>
       </JobPortalProvider>
     </BrowserRouter>
   );

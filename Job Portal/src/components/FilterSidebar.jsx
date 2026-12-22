@@ -3,11 +3,11 @@ import {
   DEPARTMENTS,
   EMPLOYMENT_TYPES,
   EXPERIENCE_LEVELS,
-  JOBS,
   SALARY_THRESHOLDS,
   WORK_MODES,
   matchesJobFilters,
 } from '../data/jobs';
+import { useJobPortal } from '../context/useJobPortal';
 
 export default function FilterSidebar({
   filters,
@@ -16,8 +16,10 @@ export default function FilterSidebar({
   onResetAll,
   activeCount,
 }) {
+  const { jobs } = useJobPortal();
+
   const countFor = (facetName, predicate) =>
-    JOBS.filter(
+    jobs.filter(
       (job) => matchesJobFilters(job, filters, facetName) && predicate(job)
     ).length;
 

@@ -15,7 +15,6 @@ import {
   APPLICATION_STAGES,
   EMPLOYMENT_TYPES,
   EXPERIENCE_LEVELS,
-  JOBS,
   WORK_MODES,
   formatLabel,
   formatPostedAgo,
@@ -28,6 +27,7 @@ export default function JobDetailPage() {
   const { id } = useParams();
   const location = useLocation();
   const {
+    jobs,
     savedJobIds,
     toggleSaveJob,
     getApplicationForJob,
@@ -35,17 +35,17 @@ export default function JobDetailPage() {
     showToast,
   } = useJobPortal();
 
-  const job = useMemo(() => JOBS.find((item) => item.id === id), [id]);
+  const job = useMemo(() => jobs.find((item) => item.id === id), [jobs, id]);
 
   const similarJobs = useMemo(() => {
     if (!job) return [];
-    return JOBS.filter(
+    return jobs.filter(
       (candidate) =>
         candidate.id !== job.id &&
         (candidate.department === job.department ||
           candidate.workMode === job.workMode)
     ).slice(0, 2);
-  }, [job]);
+  }, [jobs, job]);
 
   const backTo = location.state?.fromSearch
     ? `/${location.state.fromSearch}`

@@ -1,16 +1,56 @@
-# React + Vite
+# BeaconHire — Curated Tech & Product Job Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Live Demo: https://job-portal-website-psi.vercel.app/
+Repository: https://github.com/mahalakshmi44-tech/Job-portal-website
 
-Currently, two official plugins are available:
+## Technologies
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+), Bootstrap 5, React 19, React Router 7, Vite 8, Lucide Icons
+- **Backend:** Node.js, Express.js REST API (`server/app.js`, deployed on Vercel via `api/index.js`)
+- **Database:** SQLite (`sql.js` WebAssembly SQLite with parameterized SQL queries)
 
-## React Compiler
+> **Persistence Note:** Locally, SQLite persists to `data/beaconhire.sqlite`. On Vercel Serverless Functions, `/tmp/beaconhire.sqlite` is ephemeral across cold starts. The frontend keeps a graceful `localStorage` fallback if the API is unreachable.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Browse, search, sort, and facet-filter curated tech & product roles
+- View detailed job pages with requirements, responsibilities, and similar roles
+- Save / bookmark jobs synced with `/api/saved`
+- Apply with resume details and track hiring stages & interview notes via `/api/applications`
+- Responsive layout powered by Bootstrap 5 utilities and custom CSS3 design tokens
+- Live backend API & database status footer
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | API & SQLite status with record counts |
+| `GET` | `/api/jobs` | List & filter jobs (`q`, `loc`, `remote`, `exp`, `type`, `dept`, `minSalary`, `sort`) |
+| `GET` | `/api/jobs/:id` | Get a single job posting |
+| `GET` | `/api/saved` | List saved job IDs |
+| `POST` | `/api/saved/:jobId` | Save a job |
+| `DELETE` | `/api/saved/:jobId` | Unsave a job |
+| `GET` | `/api/applications` | List submitted applications |
+| `POST` | `/api/applications` | Submit a new application |
+| `PATCH` | `/api/applications/:id` | Advance stage (`{ "action": "advance" }`) or save notes (`{ "notes": "..." }`) |
+| `DELETE` | `/api/applications/:id` | Withdraw an application |
+| `POST` | `/api/applications/reset` | Restore demo applications |
+
+## Local Development
+
+```bash
+npm install
+
+# Terminal 1: Start Express + SQLite API server (http://localhost:3001)
+npm run server
+
+# Terminal 2: Start Vite dev server with /api proxy (http://localhost:5173)
+npm run dev
+```
+
+## Build & Lint
+
+```bash
+npm run build
+npm run lint
+```

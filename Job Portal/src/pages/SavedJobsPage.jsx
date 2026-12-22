@@ -1,16 +1,15 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Bookmark } from 'lucide-react';
-import { JOBS } from '../data/jobs';
 import { useJobPortal } from '../context/useJobPortal';
 import JobCard from '../components/JobCard';
 
 export default function SavedJobsPage() {
-  const { savedJobIds } = useJobPortal();
+  const { jobs, savedJobIds } = useJobPortal();
 
   const savedJobs = useMemo(
-    () => JOBS.filter((job) => savedJobIds.includes(job.id)),
-    [savedJobIds]
+    () => jobs.filter((job) => savedJobIds.includes(job.id)),
+    [jobs, savedJobIds]
   );
 
   return (

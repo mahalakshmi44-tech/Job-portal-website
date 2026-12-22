@@ -10,12 +10,12 @@ import {
 import {
   EMPLOYMENT_TYPES,
   EXPERIENCE_LEVELS,
-  JOBS,
   SALARY_THRESHOLDS,
   WORK_MODES,
   formatLabel,
   matchesJobFilters,
 } from '../data/jobs';
+import { useJobPortal } from '../context/useJobPortal';
 import FilterSidebar from '../components/FilterSidebar';
 import JobCard from '../components/JobCard';
 
@@ -26,6 +26,7 @@ function parseArrayParam(searchParams, key) {
 }
 
 export default function JobsPage() {
+  const { jobs } = useJobPortal();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -75,14 +76,14 @@ export default function JobsPage() {
   };
 
   const filteredJobs = useMemo(() => {
-    const matched = JOBS.filter((job) => matchesJobFilters(job, filters));
+    const matched = jobs.filter((job) => matchesJobFilters(job, filters));
     return [...matched].sort((a, b) => {
       if (filters.sort === 'newest') return a.postedDaysAgo - b.postedDaysAgo;
       if (filters.sort === 'salary-desc') return b.salaryMax - a.salaryMax;
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
       return a.postedDaysAgo - b.postedDaysAgo;
     });
-  }, [filters]);
+  }, [jobs, filters]);
 
   const activeChips = useMemo(() => {
     const chips = [];
