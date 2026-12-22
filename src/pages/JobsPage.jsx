@@ -145,7 +145,7 @@ export default function JobsPage() {
         <div className="container">
           <div className="hero-eyebrow">
             <Sparkles size={13} />
-            <span>{JOBS.length} Curated Tech & Product Openings</span>
+            <span>{jobs.length} Curated Tech & Product Openings</span>
           </div>
           <h1 className="hero-title">Find your next high-impact role</h1>
           <p className="hero-subtitle">
@@ -227,7 +227,7 @@ export default function JobsPage() {
           <div className="results-toolbar">
             <p className="results-summary">
               Showing <strong>{filteredJobs.length}</strong> of{' '}
-              <strong>{JOBS.length}</strong> open positions
+              <strong>{jobs.length}</strong> open positions
             </p>
 
             <div className="toolbar-actions">
