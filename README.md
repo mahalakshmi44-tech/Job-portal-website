@@ -1,6 +1,6 @@
 # BeaconHire — Curated Tech & Product Job Portal
 
-Live Demo: https://job-portal-website-psi.vercel.app/
+Live Demo: https://job-portal-website-roan.vercel.app/
 Repository: https://github.com/mahalakshmi44-tech/Job-portal-website
 
 ## Technologies
